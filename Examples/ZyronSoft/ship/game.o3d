@@ -1,0 +1,22 @@
+background(0.35, 0.6, 235);
+light(1, 2, 1);
+ambient(0.35, 0.35, 0.4);
+mouselook(0.15);
+camera(0, 1, 5);
+
+plane floor;
+floor.position(0, -1, -5);
+floor.scale(35, 1, 35);
+floor.texture("water.png");
+floor.tile(10, 10);
+floor.scroll(0.03, 0.01);
+
+model ship("ship.obj");
+ship.position(0, -1, -5);
+ship.texture("ship.png");
+ship.spin(0, 45, 0);
+
+camera.keymove("w", 0, 0, -4);
+camera.keymove("s", 0, 0, 4);
+camera.keymove("a", -4, 0, 0);
+camera.keymove("d", 4, 0, 0);

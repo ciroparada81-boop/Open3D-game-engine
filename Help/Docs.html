@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Open3D Engine - Docs</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f6f6f6; color: #2c3e50;
+         max-width: 900px; margin: 40px auto; padding: 0 20px; line-height: 1.6; }
+  h1, h2 { color: #2c3e50; }
+  code { background: #e8e8e8; padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+  pre  { background: #e8e8e8; padding: 14px; border-radius: 6px; overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+  th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+  th { background: #dfe6ec; }
+</style>
+</head>
+<body>
+
+<h1>Open3D Engine</h1>
+<p>Motor 3D con OpenGL y un lenguaje propio.</p>
+
+<h2>Getting Started</h2>
+<p>Create a file named <code>game.txt</code> next to the engine and write your scene:</p>
+<pre>cube box;
+box.position(0, 0, -5);
+box.color(1, 0, 0);</pre>
+
+<h2>Commands</h2>
+<h2>Shapes</h2>
+<table>
+  <tr><th>Command</th><th>Description</th></tr>
+  <tr><td><code>cube name;</code></td><td>Creates a cube</td></tr>
+  <tr><td><code>sphere name;</code></td><td>Creates a sphere</td></tr>
+  <tr><td><code>cone name;</code></td><td>Creates a cone</td></tr>
+  <tr><td><code>cylinder name;</code></td><td>Creates a cylinder</td></tr>
+  <tr><td><code>pyramid name;</code></td><td>Creates a pyramid</td></tr>
+  <tr><td><code>plane name;</code></td><td>Creates a flat plane (floor)</td></tr>
+  <tr><td><code>model name("file.obj");</code></td><td>Creates an object from a .obj model</td></tr>
+  <tr><td><code>repeat(n, type, prefix, x, y, z, step);</code></td><td>Creates n objects in a row (<code>prefix1</code>, <code>prefix2</code>...)</td></tr>
+</table>
+
+<h2>Object methods</h2>
+<table>
+  <tr><th>Command</th><th>Description</th></tr>
+  <tr><td><code>name.position(x, y, z);</code></td><td>Moves the object</td></tr>
+  <tr><td><code>name.rotate(x, y, z);</code></td><td>Rotates it (degrees)</td></tr>
+  <tr><td><code>name.scale(n);</code> / <code>name.scale(x, y, z);</code></td><td>Resizes it (same on all axes, or per axis)</td></tr>
+  <tr><td><code>name.color(r, g, b);</code></td><td>Paints it (0 to 1)</td></tr>
+  <tr><td><code>name.spin(x, y, z);</code></td><td>Rotates by itself (degrees per second)</td></tr>
+  <tr><td><code>name.wire(1);</code></td><td>Wireframe mode (<code>0</code> turns it off)</td></tr>
+  <tr><td><code>name.hide();</code> / <code>name.show();</code></td><td>Hides or shows the object</td></tr>
+  <tr><td><code>name.copy(other);</code></td><td>Creates a copy named <code>other</code></td></tr>
+  <tr><td><code>name.delete();</code></td><td>Removes the object</td></tr>
+</table>
+
+<h2>Textures</h2>
+<table>
+  <tr><th>Command</th><th>Description</th></tr>
+  <tr><td><code>name.texture("file.png");</code></td><td>Applies a texture (PNG, BMP, JPG, TGA)</td></tr>
+  <tr><td><code>name.tile(x, y);</code></td><td>Repeats the texture</td></tr>
+  <tr><td><code>name.scroll(u, v);</code></td><td>Moves the texture by itself (units per second), useful for water</td></tr>
+</table>
+
+<h2>Input</h2>
+<table>
+  <tr><th>Command</th><th>Description</th></tr>
+  <tr><td><code>name.keymove("w", x, y, z);</code></td><td>Moves the object while the key is held (units per second)</td></tr>
+  <tr><td><code>name.keycolor("space", r, g, b);</code></td><td>Changes color when the key is pressed</td></tr>
+  <tr><td><code>camera.keymove("w", x, y, z);</code></td><td>Moves the camera in the direction it looks</td></tr>
+  <tr><td><code>mouselook(sensitivity);</code></td><td>Enables mouse camera (try <code>0.15</code>)</td></tr>
+</table>
+
+<h2>World</h2>
+<table>
+  <tr><th>Command</th><th>Description</th></tr>
+  <tr><td><code>background(r, g, b);</code></td><td>Background color</td></tr>
+  <tr><td><code>camera(x, y, z);</code></td><td>Camera position</td></tr>
+  <tr><td><code>camera.rotate(yaw, pitch);</code></td><td>Starting camera angle (degrees)</td></tr>
+  <tr><td><code>light(x, y, z);</code></td><td>Turns on a sun. Numbers are the direction <em>toward</em> the sun (<code>y</code> positive = from above)</td></tr>
+  <tr><td><code>ambient(r, g, b);</code></td><td>Minimum light on faces without sun</td></tr>
+</table>
+
+<h2>Notes</h2>
+<ul>
+  <li>Every instruction ends with <code>;</code> (a missing one glues two lines together and both fail)</li>
+  <li>Comments start with <code>//</code></li>
+  <li>Keys must be lowercase (<code>"w"</code>, not <code>"W"</code>)</li>
+  <li>Files (textures, models) are relative to the folder where you run the engine</li>
+  <li><strong>TAB</strong> releases or grabs the mouse, <strong>ESC</strong> closes the game</li>
+  <li>Models need <code>v</code>, <code>vt</code> and <code>f</code> lines; faces with more than 3 vertices are split into triangles</li>
+</ul>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+// ============================================
+//  Ejemplo de colisiones (esfera + caja)
+//  WASD = mover | TAB = mirar | ESC = salir
+// ============================================
+
+background(0.08, 0.09, 0.12);
+light(0.5, 1.0, 0.4);
+ambient(0.22, 0.22, 0.28);
+mouselook(0.14);
+camera(0, 5, 10);
+
+// ---------- JUGADOR (esfera de colisión) ----------
+cube player;
+player.position(0, 0.5, 0);
+player.color(1.0, 0.25, 0.2);
+player.scale(0.7);
+player.radius(0.4);              // esfera chica = preciso
+player.keymove("w", 0, 0, -6);
+player.keymove("s", 0, 0,  6);
+player.keymove("a", -6, 0, 0);
+player.keymove("d",  6, 0, 0);
+
+// ---------- PAREDES (cajas de colisión) ----------
+// collsize(ancho, alto, profundo) = tamaño completo
+// mucho mejor que radius para paredes largas
+
+cube wallN;
+wallN.position(0, 0.5, -8);
+wallN.scale(16, 1, 0.5);
+wallN.color(0.3, 0.4, 0.55);
+wallN.collsize(16, 1, 0.5);
+
+cube wallS;
+wallS.position(0, 0.5, 8);
+wallS.scale(16, 1, 0.5);
+wallS.color(0.3, 0.4, 0.55);
+wallS.collsize(16, 1, 0.5);
+
+cube wallE;
+wallE.position(8, 0.5, 0);
+wallE.scale(0.5, 1, 16);
+wallE.color(0.3, 0.4, 0.55);
+wallE.collsize(0.5, 1, 16);
+
+cube wallW;
+wallW.position(-8, 0.5, 0);
+wallW.scale(0.5, 1, 16);
+wallW.color(0.3, 0.4, 0.55);
+wallW.collsize(0.5, 1, 16);
+
+// ---------- OBSTÁCULOS ----------
+cube caja;
+caja.position(3, 0.5, -3);
+caja.texture("wall1.bmp");
+caja.collsize(1, 1, 1);
+
+cube caja2;
+caja2.position(-4, 0.5, 2);
+caja2.color(0.2, 0.75, 0.45);
+caja2.collsize(1, 1, 1);
+
+sphere bola;
+bola.position(0, 0.5, 4);
+bola.texture("Stone01.png");
+bola.radius(0.5);
+bola.spin(0, 40, 0);
+
+cube enemigo;
+enemigo.position(5, 0.5, 0);
+enemigo.color(0.9, 0.15, 0.5);
+enemigo.collsize(1, 1, 1);
+enemigo.velocity(-2, 0, 0);
+
+// ---------- SUELO (solo visual) ----------
+plane suelo;
+suelo.position(0, 0, 0);
+suelo.scale(18);
+suelo.texture("Tiles09.png");
+
+// ---------- COLISIONES ----------
+collisions(player, wallN, "slide");
+collisions(player, wallS, "slide");
+collisions(player, wallE, "slide");
+collisions(player, wallW, "slide");
+
+collisions(player, caja,  "slide");
+collisions(player, caja2, "slide");
+
+collisions(player, bola, "bounce");
+collisions(player, enemigo, "color", 1, 0.15, 0.15);
+
+collisions(enemigo, wallW, "bounce");
+collisions(enemigo, wallE, "bounce");
+
+// ---------- HUD ----------
+textcolor(1, 1, 0.75);
+text(16, 18, "WASD mover | TAB mirar | ESC salir");
+text(16, 42, "player=radius  paredes/cajas=collsize  bola=radius");
+
+update {
+    camera.x = player.x;
+    camera.y = 6;
+    camera.z = player.z + 9;
+
+    if (!collided("player")) {
+        player.color(1.0, 0.25, 0.2);
+    }
+
+    if (collided("enemigo")) {
+        enemigo.color(1, 0.5, 0.2);
+    } else {
+        enemigo.color(0.9, 0.15, 0.5);
+    }
+}
